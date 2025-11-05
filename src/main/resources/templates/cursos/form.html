@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Formulario de Curso</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="mb-0" th:text="${pageTitle}">Registrar o Editar Curso</h2>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- Formulario para registrar o editar un curso -->
+                        <form th:action="@{/cursos/guardar}" method="post" th:object="${curso}">
+
+                            <!-- Campo oculto: solo se usa al editar -->
+                            <input type="hidden" th:field="*{id}" />
+
+                            <!-- Campo de texto: nombre del curso -->
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre del curso:</label>
+                                <input th:field="*{nombre}" type="text" class="form-control" id="nombre"
+                                    placeholder="Ingrese el nombre del curso" required />
+                            </div>
+
+                            <!-- Campo numérico: créditos -->
+                            <div class="mb-3">
+                                <label for="creditos" class="form-label">Créditos:</label>
+                                <input th:field="*{creditos}" type="number" class="form-control" id="creditos"
+                                    placeholder="Número de créditos" required />
+                            </div>
+
+                            <!-- Campo numérico: unidades -->
+                            <div class="mb-3">
+                                <label for="unidades" class="form-label">Unidades:</label>
+                                <input th:field="*{unidades}" type="number" class="form-control" id="unidades"
+                                    placeholder="Número de unidades" required />
+                            </div>
+
+                            <!-- Campo de selección: licenciatura -->
+                            <div class="mb-4">
+                                <label for="licenciatura" class="form-label">Licenciatura:</label>
+                                <select class="form-select" th:field="*{licenciatura.id}" required>
+                                    <option value="">Seleccione una licenciatura</option>
+                                    <option th:each="lic : ${licenciaturas}" th:value="${lic.id}"
+                                        th:text="${lic.nombre}"
+                                        th:selected="${curso.licenciatura != null && curso.licenciatura.id == lic.id}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a th:href="@{/cursos}" class="btn btn-secondary">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">
+                                    <span th:if="${curso.id == null}">Crear Curso</span>
+                                    <span th:if="${curso.id != null}">Actualizar Curso</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="fragments/footer :: footer"></div>
+    <!-- Scripts locales en lugar de CDN -->
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>

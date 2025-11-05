@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Formulario de Licenciatura</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="mb-0" th:text="${pageTitle}">Registrar o Editar Licenciatura</h2>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- Formulario para registrar o editar una licenciatura -->
+                        <form th:action="@{/licenciatura/guardar}" method="post" th:object="${licenciatura}">
+
+                            <!-- Campo oculto: solo se usa al editar -->
+                            <input type="hidden" th:field="*{id}" />
+
+                            <!-- Campo de texto: nombre de la licenciatura -->
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre de la licenciatura:</label>
+                                <input th:field="*{nombre}" type="text" class="form-control" id="nombre"
+                                    placeholder="Ingrese el nombre de la licenciatura" required />
+                            </div>
+
+                            <!-- Campo de texto: especialidad -->
+                            <div class="mb-4">
+                                <label for="especialidad" class="form-label">Especialidad:</label>
+                                <input th:field="*{especialidad}" type="text" class="form-control" id="especialidad"
+                                    placeholder="Especialidad o área de enfoque" required />
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a th:href="@{/licenciatura}" class="btn btn-secondary">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">
+                                    <span th:if="${licenciatura.id == null}">Crear Licenciatura</span>
+                                    <span th:if="${licenciatura.id != null}">Actualizar Licenciatura</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="fragments/footer :: footer"></div>
+    <!-- Scripts -->
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>

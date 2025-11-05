@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Formulario de Estudiante</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="mb-0" th:text="${pageTitle}">Registrar o Editar Estudiante</h2>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- Formulario para registrar o editar un estudiante -->
+                        <form th:action="@{/estudiantes/guardar}" method="post" th:object="${estudiante}">
+
+                            <!-- Campo oculto: solo se usa al editar -->
+                            <input type="hidden" th:field="*{id}" />
+
+                            <!-- Campo de texto: nombre del estudiante -->
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre del estudiante:</label>
+                                <input th:field="*{nombre}" type="text" class="form-control" id="nombre"
+                                    placeholder="Ingrese el nombre completo del estudiante" required />
+                            </div>
+
+                            <!-- Campo numérico: semestre -->
+                            <div class="mb-3">
+                                <label for="semestre" class="form-label">Semestre:</label>
+                                <input th:field="*{semestre}" type="number" class="form-control" id="semestre"
+                                    placeholder="Semestre actual" required />
+                            </div>
+
+                            <!-- Campo de texto: email -->
+                            <div class="mb-4">
+                                <label for="email" class="form-label">Correo Electrónico:</label>
+                                <input th:field="*{email}" type="email" class="form-control" id="email"
+                                    placeholder="correo@ejemplo.com" required />
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a th:href="@{/estudiantes}" class="btn btn-secondary">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">
+                                    <span th:if="${estudiante.id == null}">Crear Estudiante</span>
+                                    <span th:if="${estudiante.id != null}">Actualizar Estudiante</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="fragments/footer :: footer"></div>
+    <!-- Scripts -->
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>

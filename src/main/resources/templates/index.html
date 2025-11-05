@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Sistema de Laboratorio</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <main class="container my-5">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-8 mx-auto text-center">
+                <div class="mb-4">
+                    <div class="display-1 text-primary mb-3">🖥️</div>
+                    <h1 class="display-4 fw-bold text-dark mb-3">Sistema de Registro de Laboratorio</h1>
+                </div>
+
+                <div class="mb-5">
+                    <h4>Bienvenido al sistema de registro de laboratorio.</h4>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <div class="text-primary mb-3" style="font-size: 2.5rem;">👨‍🎓</div>
+                                <h5 class="card-title fw-bold">Gestión de Estudiantes</h5>
+                                <p class="card-text text-muted">
+                                    Administra el registro completo de estudiantes,
+                                    información personal y historial académico.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <div class="text-success mb-3" style="font-size: 2.5rem;">📚</div>
+                                <h5 class="card-title fw-bold">Control de Cursos</h5>
+                                <p class="card-text text-muted">
+                                    Gestiona cursos, horarios de laboratorio y
+                                    asignación de estudiantes a diferentes materias.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <div class="text-warning mb-3" style="font-size: 2.5rem;">⚡</div>
+                                <h5 class="card-title fw-bold">Operaciones CRUD</h5>
+                                <p class="card-text text-muted">
+                                    Realiza operaciones completas de Create, Read,
+                                    Update y Delete sobre todos los registros.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </main>
+    <div th:replace="fragments/footer :: footer"></div>
+    <!-- Scripts -->
+    <script type="text/javascript" th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>
